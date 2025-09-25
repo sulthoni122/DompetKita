@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - DompetKita</title>
+    <meta name="description" content="Kelola profil DompetKita Anda">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-wallet"></i>
+                <span>DompetKita</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html#dashboard" class="nav-link" data-page="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    Dashboard
+                </a>
+                <a href="index.html#transactions" class="nav-link" data-page="transactions">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transaksi
+                </a>
+                <a href="index.html#budget" class="nav-link" data-page="budget">
+                    <i class="fas fa-piggy-bank"></i>
+                    Budget
+                </a>
+                <a href="index.html#reports" class="nav-link" data-page="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    Laporan
+                </a>
+                <a href="index.html#goals" class="nav-link" data-page="goals">
+                    <i class="fas fa-bullseye"></i>
+                    Goals
+                </a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline dark-mode-btn" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                    <span class="dark-mode-text">Dark</span>
+                </button>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <button class="btn btn-outline" id="profileBtn">
+                        <i class="fas fa-user"></i>
+                        <span id="userNameNav">Profil</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="profile.html" id="profileLink">
+                            <i class="fas fa-user-edit"></i>
+                            Edit Profil
+                        </a>
+                        <a href="#" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Keluar
+                        </a>
+                    </div>
+                </div>
+                <div class="auth-links" id="authLinks">
+                    <a href="login.html" class="btn btn-outline">Masuk</a>
+                    <a href="register.html" class="btn btn-primary">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1>Profil Pengguna</h1>
+            <p>Kelola informasi akun Anda</p>
+        </div>
+
+        <div class="content-grid">
+            <div class="profile-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Informasi Pribadi</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="profile-info">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="profile-details">
+                                <h3 id="userName">Nama Pengguna</h3>
+                                <p id="userEmail">email@example.com</p>
+                                <p class="join-date">Bergabung sejak <span id="joinDate">Januari 2024</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Edit Profil</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label for="editFullName">Nama Lengkap</label>
+                                <input type="text" id="editFullName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editEmail">Email</label>
+                                <input type="email" id="editEmail" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editPassword">Password Baru (kosongkan jika tidak ingin mengubah)</label>
+                                <input type="password" id="editPassword" minlength="6">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmEditPassword">Konfirmasi Password Baru</label>
+                                <input type="password" id="confirmEditPassword">
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="card stats-overview-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-chart-line"></i> Statistik Akun</h2>
+                        <p>Ringkasan aktivitas keuangan Anda</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-visual">
+                                    <div class="stat-circle" style="--percentage: 75;">
+                                        <div class="stat-number" id="totalTransactions">0</div>
+                                    </div>
+                                </div>
+                                <div class="stat-details">
+                                    <h4>Total Transaksi</h4>
+                                    <p>Transaksi yang telah dicatat</p>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-visual">
+                                    <div class="stat-circle" style="--percentage: 60;">
+                                        <div class="stat-number" id="activeBudgets">0</div>
+                                    </div>
+                                </div>
+                                <div class="stat-details">
+                                    <h4>Budget Aktif</h4>
+                                    <p>Budget yang sedang dikelola</p>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-visual">
+                                    <div class="stat-circle" style="--percentage: 45;">
+                                        <div class="stat-number" id="activeGoals">0</div>
+                                    </div>
+                                </div>
+                                <div class="stat-details">
+                                    <h4>Goals Aktif</h4>
+                                    <p>Target tabungan aktif</p>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-visual">
+                                    <div class="stat-circle" style="--percentage: 90;">
+                                        <div class="stat-number" id="daysUsing">0</div>
+                                    </div>
+                                </div>
+                                <div class="stat-details">
+                                    <h4>Hari Menggunakan</h4>
+                                    <p>Lama menggunakan aplikasi</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card activity-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-history"></i> Aktivitas Terbaru</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-timeline" id="recentActivity">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h5>Akun dibuat</h5>
+                                    <p>Selamat datang di DompetKita!</p>
+                                    <span class="activity-time" id="accountCreated">Baru saja</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Pengaturan</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Notifikasi Budget</h4>
+                                <p>Dapatkan notifikasi saat budget hampir habis</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="budgetNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Mode Gelap</h4>
+                                <p>Gunakan tema gelap untuk aplikasi</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="darkModeSetting">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Export Data</h4>
+                                <p>Unduh semua data Anda</p>
+                            </div>
+                            <button class="btn btn-outline" id="exportDataBtn">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
